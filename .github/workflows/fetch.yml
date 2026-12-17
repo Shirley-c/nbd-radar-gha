@@ -1,0 +1,59 @@
+name: fetch-11-sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "lookback hours"
+        required: false
+        default: "24"
+  schedule:
+    # UTC 02:00 / 11:20 / 16:10  == Beijing 10:00 / 19:20 / 00:10
+    - cron: "0 2 * * *"
+    - cron: "20 11 * * *"
+    - cron: "10 16 * * *"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show runner egress IP
+        run: |
+          echo "runner: $(uname -a)"
+          curl -s --max-time 10 https://api.ipify.org || echo "ip lookup failed"
+
+      - name: Run pollers
+        env:
+          PYTHONIOENCODING: utf-8
+          HOURS: ${{ github.event.inputs.hours || '24' }}
+        run: |
+          set -u
+          for s in nbd yicai cctv ithome cls jm nfzm eeo kr weibo; do
+            echo "===== START $s $(date -u +%H:%M:%S) ====="
+            timeout 600 python ${s}_poll.py --db once.db --hours "$HOURS" 2>&1 | tail -n 25 || echo "!! $s FAILED rc=$?"
+            echo "===== END $s $(date -u +%H:%M:%S) ====="
+          done
+          echo "===== START thepaper ====="
+          timeout 600 python thepaper_poll.py --db once.db --hours "$HOURS" --no-body 2>&1 | tail -n 25 || echo "!! thepaper FAILED rc=$?"
+          echo "===== END thepaper ====="
+
+      - name: Report
+        if: always()
+        run: python export_day.py || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: once-db
+          path: |
+            once.db
+            out/summary.json
+            out/summary.txt
+          if-no-files-found: warn
