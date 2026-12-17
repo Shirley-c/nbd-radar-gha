@@ -44,6 +44,7 @@ jobs:
           set -u
           EXTRA=""
           if [ "$S" = "thepaper" ]; then EXTRA="--no-body"; fi
+          if [ "$S" = "nfzm" ]; then EXTRA="--pages 6"; fi
           for attempt in 1 2 3; do
             echo "::group::$S attempt $attempt"
             if timeout 900 python ${S}_poll.py --db once.db --hours "$HOURS" $EXTRA; then
