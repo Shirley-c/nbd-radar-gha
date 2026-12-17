@@ -115,9 +115,15 @@ jobs:
             echo "没有变化，跳过提交"
           else
             git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            ok=0
             for i in 1 2 3; do
-              git push && break || sleep 15
+              if git push; then ok=1; break; fi
+              sleep 15
             done
+            if [ "$ok" != "1" ]; then
+              echo "::error::推送 3 次均失败，数据没有进仓库"
+              exit 1
+            fi
           fi
 
   watchdog:
