@@ -8,13 +8,8 @@ on:
         required: false
         default: "24"
   schedule:
-    # 每 2 小时的 07 分（避开整点拥堵；GitHub 的 schedule 只保证"会跑"，不保证准点）
-    - cron: "7 */2 * * *"
-    # 19:20 主抓 → 20:40 补尾，中间多铺两个点互相兜底，丢一次不影响出稿
-    - cron: "20 11 * * *"
-    - cron: "50 11 * * *"
-    - cron: "10 12 * * *"
-    - cron: "40 12 * * *"
+    # 临时诊断：每 5 分钟，用来确认 schedule 到底注册没注册
+    - cron: "*/5 * * * *"
 
 concurrency:
   group: fetch-news
