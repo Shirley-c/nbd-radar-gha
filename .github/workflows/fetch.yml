@@ -1,4 +1,4 @@
-name: fetch-11-sources
+name: fetch-news
 
 on:
   workflow_dispatch:
@@ -8,15 +8,26 @@ on:
         required: false
         default: "24"
   schedule:
-    # UTC 02:00 / 11:20 / 16:10  == Beijing 10:00 / 19:20 / 00:10
-    - cron: "0 2 * * *"
+    # 北京时间 每小时偶数点的第 10 分钟（00:10 02:10 … 22:10），共 12 次
+    - cron: "10 */2 * * *"
+    # 北京时间 19:20 出稿主抓
     - cron: "20 11 * * *"
-    - cron: "10 16 * * *"
+    # 北京时间 20:40 补尾巴
+    - cron: "40 12 * * *"
+
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
 
 jobs:
   fetch:
+    name: fetch-${{ matrix.source }}
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [thepaper, nbd, yicai, cctv, ithome, cls, jm, nfzm, eeo, kr, weibo]
     steps:
       - uses: actions/checkout@v4
 
@@ -24,36 +35,106 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Show runner egress IP
-        run: |
-          echo "runner: $(uname -a)"
-          curl -s --max-time 10 https://api.ipify.org || echo "ip lookup failed"
-
-      - name: Run pollers
+      - name: Run ${{ matrix.source }}
         env:
           PYTHONIOENCODING: utf-8
           HOURS: ${{ github.event.inputs.hours || '24' }}
+          S: ${{ matrix.source }}
         run: |
           set -u
-          for s in nbd yicai cctv ithome cls jm nfzm eeo kr weibo; do
-            echo "===== START $s $(date -u +%H:%M:%S) ====="
-            timeout 600 python ${s}_poll.py --db once.db --hours "$HOURS" 2>&1 | tail -n 25 || echo "!! $s FAILED rc=$?"
-            echo "===== END $s $(date -u +%H:%M:%S) ====="
+          EXTRA=""
+          if [ "$S" = "thepaper" ]; then EXTRA="--no-body"; fi
+          for attempt in 1 2 3; do
+            echo "::group::$S attempt $attempt"
+            if timeout 900 python ${S}_poll.py --db once.db --hours "$HOURS" $EXTRA; then
+              echo "::endgroup::"
+              echo "$S OK on attempt $attempt"
+              break
+            fi
+            echo "::endgroup::"
+            echo "::warning::$S attempt $attempt failed"
+            if [ "$attempt" = "3" ]; then
+              echo "::error::$S failed after 3 attempts"
+              exit 1
+            fi
+            sleep 60
           done
-          echo "===== START thepaper ====="
-          timeout 600 python thepaper_poll.py --db once.db --hours "$HOURS" --no-body 2>&1 | tail -n 25 || echo "!! thepaper FAILED rc=$?"
-          echo "===== END thepaper ====="
 
-      - name: Report
+      - name: Export shard
         if: always()
-        run: python export_day.py || true
+        env:
+          PYTHONIOENCODING: utf-8
+          HOURS: ${{ github.event.inputs.hours || '24' }}
+          S: ${{ matrix.source }}
+        run: python export_items.py --db once.db --source "$S" --out "out/$S.json" --hours "$HOURS" || true
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: once-db
-          path: |
-            once.db
-            out/summary.json
-            out/summary.txt
+          name: shard-${{ matrix.source }}
+          path: out/${{ matrix.source }}.json
           if-no-files-found: warn
+          retention-days: 7
+
+  collect:
+    name: collect-and-commit
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: out/shards
+          merge-multiple: true
+
+      - name: List shards
+        run: ls -la out/shards || true
+
+      - name: Build day file
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python build_day.py --day auto --shards out/shards --outdir out
+          ls -la out
+
+      - name: Commit data
+        run: |
+          set -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/*.json out/*.md
+          if git diff --staged --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            for i in 1 2 3; do
+              git push && break || sleep 15
+            done
+          fi
+
+  watchdog:
+    name: watchdog
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check health
+        env:
+          PYTHONIOENCODING: utf-8
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python watchdog.py --outdir out --repo "${{ github.repository }}" || true

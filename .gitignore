@@ -1,4 +1,4 @@
 *.db
-out/
+out/shards/
 __pycache__/
 *.pyc

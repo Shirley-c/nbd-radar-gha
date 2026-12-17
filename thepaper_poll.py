@@ -510,14 +510,22 @@ def open_db(path):
     conn = sqlite3.connect(str(path), timeout=30)
     conn.execute("PRAGMA journal_mode=WAL")
     conn.executescript(SCHEMA)
-    # 老库升级：补 summary 两列
+    # 老库/新库统一升级：补 summary 与榜单指标列（幂等，缺什么补什么）
+    # 说明：jm / kr 的 UPDATE 语句直接用 hot_num、peak_hot，此前只靠主库已有列，
+    #       换到任何干净数据库（云函数、CI、新机器）都会报 no such column。
     cols = {r[1] for r in conn.execute("PRAGMA table_info(items)")}
-    if "summary" not in cols:
-        conn.execute("ALTER TABLE items ADD COLUMN summary TEXT")
-    if "summary_len" not in cols:
-        conn.execute("ALTER TABLE items ADD COLUMN summary_len INTEGER DEFAULT 0")
-    if "is_external" not in cols:
-        conn.execute("ALTER TABLE items ADD COLUMN is_external INTEGER DEFAULT 0")
+    for col, ddl in (
+        ("summary", "TEXT"),
+        ("summary_len", "INTEGER DEFAULT 0"),
+        ("is_external", "INTEGER DEFAULT 0"),
+        ("hot_num", "INTEGER DEFAULT 0"),
+        ("band_label", "TEXT DEFAULT ''"),
+        ("band_pos", "INTEGER DEFAULT 0"),
+        ("peak_hot", "INTEGER DEFAULT 0"),
+        ("first_board_ts", "INTEGER DEFAULT 0"),
+    ):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE items ADD COLUMN {col} {ddl}")
     conn.commit()
     return conn
 
