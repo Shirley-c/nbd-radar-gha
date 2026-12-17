@@ -1,8 +1,8 @@
 {
  "day": "2026-12-18",
- "generated_at": "2026-12-18 06:05:40",
- "count": 1432,
- "total": 1432,
+ "generated_at": "2026-12-18 06:13:04",
+ "count": 1451,
+ "total": 1451,
  "platforms": {
   "thepaper": {
    "count": 46,
@@ -13,18 +13,18 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 142,
+   "count": 146,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 99,
+   "body": 103,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 199,
+   "count": 205,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 153,
+   "body": 155,
    "broken": false,
    "name": "第一财经"
   },
@@ -45,10 +45,10 @@
    "name": "IT之家"
   },
   "cls": {
-   "count": 160,
+   "count": 163,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 94,
+   "body": 97,
    "broken": false,
    "name": "财联社"
   },
@@ -72,7 +72,7 @@
    "count": 145,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 128,
+   "body": 129,
    "broken": false,
    "name": "经济观察网"
   },
@@ -85,7 +85,7 @@
    "name": "36氪"
   },
   "weibo": {
-   "count": 546,
+   "count": 552,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
