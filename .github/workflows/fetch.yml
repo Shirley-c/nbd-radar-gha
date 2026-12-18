@@ -7,14 +7,12 @@ on:
         description: "lookback hours"
         required: false
         default: "24"
-  schedule:
-    # 每 2 小时的 07 分（避开整点拥堵；GitHub 的 schedule 只保证"会跑"，不保证准点）
-    - cron: "7 */2 * * *"
-    # 19:20 主抓 → 20:40 补尾，中间多铺两个点互相兜底，丢一次不影响出稿
-    - cron: "20 11 * * *"
-    - cron: "50 11 * * *"
-    - cron: "10 12 * * *"
-    - cron: "40 12 * * *"
+  # 定时触发统一交给 Cloudflare Worker（nbd-radar-cron）→ 调 workflow_dispatch。
+  # 2026-12-18 移除原生 schedule：该账号的 schedule 曾长期静默失效，
+  # 恢复后与 Cloudflare 同在 07 分触发、两轮并发提交撞车，导致整轮数据丢失。
+  # 再次启用前必须先关掉 Cloudflare 的 cron，绝不可两边同时开。
+  # schedule:
+  #   - cron: "7 */2 * * *"
 
 concurrency:
   group: fetch-news
@@ -115,17 +113,30 @@ jobs:
           git add out/*.json out/*.md
           if git diff --staged --quiet; then
             echo "没有变化，跳过提交"
-          else
-            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-            ok=0
-            for i in 1 2 3; do
-              if git push; then ok=1; break; fi
-              sleep 15
-            done
-            if [ "$ok" != "1" ]; then
-              echo "::error::推送 3 次均失败，数据没有进仓库"
-              exit 1
+            exit 0
+          fi
+          git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          ok=0
+          for i in 1 2 3; do
+            if git push; then ok=1; break; fi
+            echo "::warning::第 $i 次推送失败（远端可能已有新提交），同步后重建再试"
+            rm -rf /tmp/out_keep && mkdir -p /tmp/out_keep && cp -a out/. /tmp/out_keep/
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            cp -a /tmp/out_keep/. out/ 2>/dev/null || true
+            python build_day.py --day auto --shards out/shards --outdir out || true
+            git add out/*.json out/*.md
+            if git diff --cached --quiet; then
+              echo "重建后与远端一致，无需再推"
+              ok=1
+              break
             fi
+            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::推送 3 次均失败，数据没有进仓库"
+            exit 1
           fi
 
   watchdog:
