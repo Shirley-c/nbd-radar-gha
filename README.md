@@ -1,76 +1,169 @@
 # nbd-radar-gha
 
-11 个中文新闻源采集脚本，跑在 GitHub Actions 上。电脑关机也能持续抓取，产出按「新闻日」切分的 JSON，本机只做下载导入。
+11 家中文新闻网站，每 2 小时自动抓一次，按「新闻日」存成 JSON，本机下载后导入工作台。
 
-> 定时器**不在 GitHub 里**。GitHub 只看单一通道：由 Cloudflare Worker 每 2 小时调用一次 `workflow_dispatch`。原因见文末「设计约束」。
+**你不用启动任何东西，也不用守着它。** 下面分两部分：前面是"怎么用、怎么查、坏了怎么办"，后面才是给代码维护看的细节。
 
-## 平台
+---
 
-| key | 名称 | 入口 | 正文 |
-|---|---|---|---|
-| thepaper | 澎湃新闻 | https://www.thepaper.cn/ | 只抓标题（详情页限速 10s/条，不值得） |
-| nbd | 每日经济新闻 | https://www.nbd.com.cn/ | ✅ |
-| yicai | 第一财经 | https://www.yicai.com/ | ✅ |
-| cctv | 央视新闻 | https://news.cctv.com/ | ✅ |
-| ithome | IT之家 | https://www.ithome.com/ | ✅ |
-| cls | 财联社 | https://www.cls.cn/ | ✅ |
-| jm | 界面新闻 | https://www.jiemian.com/ | ✅ |
-| nfzm | 南方周末 | https://www.infzm.com/ | ✅（条数少，每天 10~30 条） |
-| eeo | 经济观察网 | http://www.eeo.com.cn/ | ✅ |
-| kr | 36氪 | https://36kr.com/ | 快讯有全文，文章详情被安全页拦截，只存标题+摘要 |
-| weibo | 微博热搜 | https://weibo.com/hot/search | 榜单快照（热度 / 新热爆 / 排名），多轮累积 |
+# 第一部分：日常使用
 
-## 定时
+## 一、它自己怎么跑
 
-**唯一入口：Cloudflare Worker `nbd-radar-cron`** → `POST .../actions/workflows/fetch.yml/dispatches`。
+```
+Cloudflare 的闹钟（每 2 小时响一次）
+        ↓ 响的时候敲一下 GitHub 的门
+GitHub 收到信号，开始干活
+        ↓ 11 家网站同时抓，约 6~8 分钟
+把当天的新闻合并、存档、提交
+```
 
-| Cron（UTC） | 北京时间 | 用途 |
+闹钟响的时间（北京时间）：
+
+**08:07、10:07、12:07、14:07、16:07、18:07、20:07、22:07、00:07、02:07、04:07、06:07**
+
+另外 **20:25** 还有一次兜底，专门防止 20:07 那轮出问题时你手上没数据。
+
+> 为什么闹钟放在 Cloudflare、不放 GitHub：GitHub 自己的定时器对这个账号失灵过——设了时间却长时间不响，排查不出原因。所以改成"Cloudflare 负责报时，GitHub 只负责被叫醒就干活"。
+
+## 二、怎么确认今天的数据没问题
+
+按从快到慢三个层次：
+
+**① 看质量报告（最快，10 秒）**
+
+浏览器打开：
+
+```
+https://raw.githubusercontent.com/Shirley-c/nbd-radar-gha/main/out/2026-12-18.summary.json
+```
+
+（把日期换成今天）
+
+看到这两样就没问题：
+- `generated_at` 是最近的（比如 `18:13:58`，不是几小时前）
+- 所有平台的 `broken` 都是 `false`
+
+**② 看运行记录（30 秒）**
+
+打开 https://github.com/Shirley-c/nbd-radar-gha/actions
+
+最新那条是绿色对勾，时间对得上最近的 07 分，就说明这一轮跑成功了。
+
+**③ 看工作台（你本来每天都会看）**
+
+`run_workbench.bat` 启动后顶部那三行统计，会直接告诉你同步没同步、有没有告警。
+
+## 三、坏了怎么办
+
+先对照症状表定位：
+
+| 你看到的现象 | 大概率原因 | 怎么办 |
 |---|---|---|
-| `7 */2 * * *` | 08:07 / 10:07 / 12:07 / 14:07 / 16:07 / 18:07 / 20:07 / 22:07 / 00:07 / 02:07 / 04:07 / 06:07 | 每 2 小时一轮，共 12 次 |
-| `25 12 * * *` | 20:25 | 出稿兜底（20:07 那轮出问题时补一次） |
+| 数据是几小时前的，不是最近的 | 定时的"闹钟"没响 | 打开下面的 Worker 地址，看它返回什么 |
+| 打开 Worker 地址返回 `OK: dispatch accepted` | 闹钟和链路都正常，只是还没到时间 | 等下一个 07 分 |
+| 返回 `FAIL: HTTP 401` | Cloudflare 里存的 GitHub 令牌过期了 | 需要换令牌，**这件事找我做** |
+| Actions 里最新一条是红叉 | 抓取脚本或提交环节出错 | 找我，我看日志 |
+| 某一家平台显示 0 条 | 那家网站改版了，抓不到了 | 找我，我改脚本 |
+| 数据齐全但工作台里没有 | 本机还没同步 | 重开 `run_workbench.bat` |
 
-需要手动跑一次时，浏览器直接打开 Worker 地址即可（返回 `OK: dispatch accepted` 表示已触发）。
-
-单轮约 **6~8 分钟**：matrix 11 个 job 并行，各自 `--hours 24` 写 `once.db`，导出分片后由 `collect` job 合并提交。
-
-## 触发方式
-
-`fetch.yml` 里**没有 `on.schedule`**，只声明 `workflow_dispatch`。
-
-`workflow_dispatch` 在 GitHub 的术语里叫「手动触发」，容易误会成"要人点按钮"。实际链路是全自动的：
+**Worker 地址**（点开就等于"立刻手动跑一轮"）：
 
 ```
-Cloudflare Cron（每 2 小时）
-      ↓ scheduled 事件
-Worker nbd-radar-cron
-      ↓ POST .../actions/workflows/fetch.yml/dispatches
-GitHub Actions 启动 fetch-news
+https://nbd-radar-cron.1928136467.workers.dev
 ```
 
-之所以用 `workflow_dispatch` 而不是 `on.schedule`：GitHub 的调度器对这个账号长时间静默不触发（详见「设计约束」），所以把定时权交给 Cloudflare，GitHub 只负责"被点名就干活"。
+## 四、想立刻补一轮怎么办
 
-真正需要手动跑一次的场景只有两种：
+不用等下一个 07 分，两种方式任选一个，效果一样：
 
-- Actions 页面 → `fetch-news` → Run workflow
-- 浏览器打开 Worker 地址（返回 `OK: dispatch accepted` 即已触发）
+- **打开上面的 Worker 地址**（最简单，刷新一下就行）
+- **GitHub → Actions → `fetch-news` → 右侧 Run workflow**（这个还能改"往回抓多少小时"）
 
-⚠️ 注释掉的 cron 不要随手恢复，见「设计约束」第一条。
+跑一轮约 6~8 分钟，数据是**往上叠加**的，不会覆盖或清空已有的。
 
-### 提交这个环节做了容错
+> 什么时候会用到它：晚上准备开播前发现某家平台空了、某家刚修好想立刻验证、或者想排查到底是 GitHub 出问题还是 Cloudflare 出问题（点按钮能跑 = GitHub 没问题）。
 
-`collect-and-commit` 的推送是带恢复的重试，不是简单重试：
+## 五、数据放在哪、长什么样
 
-1. `git push` 失败 → 备份本轮生成的 `out/`
+每天一份，三个文件：
+
+| 文件 | 内容 | 你什么时候会看 |
+|---|---|---|
+| `out/2026-12-18.json` | 全部新闻条目（含正文） | 本机同步时自动下载 |
+| `out/2026-12-18.md` | 同一批数据的可读版 | 想直接翻一遍时 |
+| `out/2026-12-18.summary.json` | 质量报告（每家多少条、有没有坏） | 日常检查数据好不好 |
+
+**「新闻日」的切法：晚上 20:00 切。**
+
+`out/2026-12-18.json` = **12-17 20:00 → 12-18 20:00** 之间的新闻。
+
+这样安排是因为出稿节奏在晚上 20:00，跨零点的新闻归到同一份里更符合剪辑习惯。
+
+## 六、11 家平台
+
+| 名称 | 网站 | 正文 |
+|---|---|---|
+| 澎湃新闻 | thepaper.cn | 只抓标题（详情页限速，一条要 10 秒，不值得） |
+| 每日经济新闻 | nbd.com.cn | ✅ |
+| 第一财经 | yicai.com | ✅ |
+| 央视新闻 | news.cctv.com | ✅ |
+| IT之家 | ithome.com | ✅ |
+| 财联社 | cls.cn | ✅ |
+| 界面新闻 | jiemian.com | ✅ |
+| 南方周末 | infzm.com | ✅（条数少，每天 10~30 条） |
+| 经济观察网 | eeo.com.cn | ✅ |
+| 36氪 | 36kr.com | 快讯有全文；长文章被安全页拦，只有标题+摘要 |
+| 微博热搜 | weibo.com/hot/search | 榜单快照（排名 / 热度 / 新热爆），多轮累积 |
+
+## 七、本机同步（工作台会自动做）
+
+```bash
+python sync_today.py          # 拉今天这一份，导入数据库
+python sync_today.py --check  # 只探测云端有没有
+```
+
+`run_workbench.bat` 启动时已经包含这一步，通常不用手动敲。
+
+失败时返回码 3，并打印 `RESULT: MISSING`——意思是云端还没有今天这一份（定时没跑成功，或者还没到 20:00 切日）。
+
+---
+
+# 第二部分：维护细节
+
+## 定时配置
+
+GitHub 侧只有一个入口：`workflow_dispatch`（被请求就运行），**没有 `on.schedule`**。
+
+| 位置 | 内容 |
+|---|---|
+| Cloudflare Worker | `nbd-radar-cron`，cron 为 `7 */2 * * *` + `25 12 * * *`（UTC） |
+| GitHub | `.github/workflows/fetch.yml`，只有 `workflow_dispatch` |
+
+**铁律：GitHub 原生 `schedule` 和 Cloudflare cron 只能开一个。** 两边同时开会在同一分钟触发、并发提交撞车，导致整轮抓取成功但数据一条没进仓库（2026-12-18 02:07 真实发生过）。
+
+## 提交环节的容错
+
+`collect-and-commit` 的推送带恢复，不是简单重试：
+
+1. push 失败 → 备份本轮生成的 `out/`
 2. `git reset --hard origin/main` 取回远端最新
-3. 把本轮 `out/` 放回去，**重跑 `build_day.py`**，让本轮分片与远端已有条目重新合并
+3. 把本轮 `out/` 放回去，重跑 `build_day.py` 与远端已有条目重新合并
 4. 重新提交再推，最多 3 轮
 
-这样即使两轮意外重叠，也不会出现「11 家全抓成功、数据一条没进仓库」的情况。
+## watchdog 的盲区
 
-## 输出
+`watchdog` 是 workflow 里的一个 job，**只有 workflow 被触发才会运行**。如果上游定时器失效（Worker 令牌过期、cron 被禁用），workflow 根本不启动，watchdog 也就查不到——最该报警的场景恰好看不见。这是 2026-12-18 静默 7 小时才被发现的原因。
 
-`out/<新闻日>.json` / `.md` / `.summary.json`，新闻日按 **20:00 切**：
-`out/2026-12-18.json` = 12-17 20:00 → 12-18 20:00。
+目前靠"本机开工自检"和"人工看 summary 时间戳"兜底，尚未接入外部监控。
+
+## 质量判断口径
+
+**不看条数阈值**，只看比例：标题非空率 < 80% 或链接非空率 < 90% 才算 `broken`。
+
+原因：平台日更量差异极大（南方周末 4~30 条，微博热搜上千条快照），用统一条数阈值会误报。
+
+## 数据格式
 
 ```json
 {
@@ -85,44 +178,13 @@ GitHub Actions 启动 fetch-news
 }
 ```
 
-`summary.json` 是质量报告，逐平台给出 `count`、`title_ok`、`url_ok`、`body`、`broken`，日常判断数据好不好看这个就够。
-
-> 注：`build_day.py` 写盘前已按 20:00 窗口过滤，文件内不含窗口外条目。`--day auto` 在刚过 20:00 的 90 分钟内会同时重算「刚结束的那一份」，把 20:00 前最后两小时的稿子补进去（否则那份会缺尾巴）。
-
-## 体检（watchdog）
-
-`watchdog` job 在同一轮跑完后检查：连续 N 天 0 条、11 家全 0 条、全 broken（标题非空率 <80% 或链接非空率 <90%）→ 开 Issue（label `watchdog`）。
-
-**它有一个结构性盲区**：watchdog 是 workflow 里的一个 job，**只有 workflow 被触发才会运行**。如果上游定时器失效（例如 Worker 的 token 过期导致 dispatch 401），workflow 根本不会启动，watchdog 也就无从检查——最该报警的场景恰好看不见。
-
-这个盲区目前靠**本机开工自检**兜底：每晚打开工作台时检查 `summary.json` 的 `generated_at` 是否新鲜，超过 3 小时就报警并补触发一次。
-
-## 本机同步
-
-```bash
-python sync_today.py          # 拉今天这一份，UPSERT 进 thepaper.db（items + orders）
-python sync_today.py --check  # 只探测有没有
-```
-
-优先 raw.githubusercontent（缓存约 5 分钟），jsDelivr 兜底（缓存最长 12 小时，可能拿到旧版）。失败返回码 3 并打印 `RESULT: MISSING`。
+`build_day.py` 写盘前已按 20:00 窗口过滤，文件内不含窗口外条目。`--day auto` 在刚过 20:00 的 90 分钟内会同时重算「刚结束的那一份」，把 20:00 前最后两小时的稿子补进去（否则那份会缺尾巴）。
 
 ## 凭证
 
-worker 侧用一个 fine-grained PAT（仅 `Actions: Read and write`），存放在 Cloudflare Worker 的 Secret 里，不落在仓库。
-
-**仓库内不含任何 Secret**：workflow 提交数据用的是 GitHub 自动注入的 `secrets.GITHUB_TOKEN`，运行结束即失效。
-
-更换凭据的操作规程见项目私有文档，原则只有一条：**任何凭据一旦在聊天、命令、截图里出现过，就当作已泄露，立刻轮换。**
-
-## 设计约束（都踩过）
-
-| 约束 | 为什么 |
-|---|---|
-| **GitHub 原生 `schedule` 和 Cloudflare cron 只能开一个** | 该账号的 schedule 曾长期静默失效（1.5 小时 9 个点 0 次运行），后又自行恢复。恢复后与 Cloudflare 同在 07 分触发，两轮并发提交撞车，导致整轮数据丢失 |
-| 新闻日按 20:00 切 | 出稿节奏是晚上 20:00，跨零点的新闻归到同一份里更符合剪辑习惯 |
-| 每 2 小时抓一次，不能降到每天 2 次 | 微博热搜是实时榜，间隔太长会丢大量瞬时条目；财联社 / 央视 / IT之家的滚动列表一页条数有限，间隔长了翻不全 |
-| 质量判断不看条数阈值 | 平台日更量差异巨大（南方周末 4~30 条、微博热搜上千条），只看 `title_ok` / `url_ok` 比例 |
-| 澎湃不抓正文 | 详情页限速 10s/条，11 家并行也没意义 |
+- 仓库内**不含任何 Secret**：提交数据用的是 GitHub 自动注入的 `GITHUB_TOKEN`，运行结束即失效
+- Cloudflare Worker 侧单独存一个 GitHub 令牌（仅 Actions 读写权限）
+- 原则：**任何令牌只要在聊天、命令、截图里出现过一次，就当作已泄露，立刻轮换**
 
 ## 依赖
 
