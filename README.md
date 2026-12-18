@@ -33,11 +33,28 @@
 
 单轮约 **6~8 分钟**：matrix 11 个 job 并行，各自 `--hours 24` 写 `once.db`，导出分片后由 `collect` job 合并提交。
 
-## 运行
+## 触发方式
 
-手动：Actions → `fetch-news` → Run workflow（或上面的 Worker 地址）。
+`fetch.yml` 里**没有 `on.schedule`**，只声明 `workflow_dispatch`。
 
-`fetch.yml` 里**没有 `on.schedule`**，只有 `workflow_dispatch`。注释掉的 cron 不要随手恢复。
+`workflow_dispatch` 在 GitHub 的术语里叫「手动触发」，容易误会成"要人点按钮"。实际链路是全自动的：
+
+```
+Cloudflare Cron（每 2 小时）
+      ↓ scheduled 事件
+Worker nbd-radar-cron
+      ↓ POST .../actions/workflows/fetch.yml/dispatches
+GitHub Actions 启动 fetch-news
+```
+
+之所以用 `workflow_dispatch` 而不是 `on.schedule`：GitHub 的调度器对这个账号长时间静默不触发（详见「设计约束」），所以把定时权交给 Cloudflare，GitHub 只负责"被点名就干活"。
+
+真正需要手动跑一次的场景只有两种：
+
+- Actions 页面 → `fetch-news` → Run workflow
+- 浏览器打开 Worker 地址（返回 `OK: dispatch accepted` 即已触发）
+
+⚠️ 注释掉的 cron 不要随手恢复，见「设计约束」第一条。
 
 ### 提交这个环节做了容错
 
