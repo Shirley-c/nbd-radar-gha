@@ -1,8 +1,8 @@
 {
  "day": "2026-12-18",
- "generated_at": "2026-12-18 20:15:07",
- "count": 4665,
- "total": 4665,
+ "generated_at": "2026-12-18 20:32:00",
+ "count": 4666,
+ "total": 4666,
  "platforms": {
   "thepaper": {
    "count": 325,
@@ -29,10 +29,10 @@
    "name": "第一财经"
   },
   "cctv": {
-   "count": 130,
+   "count": 131,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 118,
+   "body": 122,
    "broken": false,
    "name": "央视新闻"
   },
