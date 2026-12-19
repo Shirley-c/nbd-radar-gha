@@ -1,8 +1,8 @@
 {
  "day": "2026-12-19",
- "generated_at": "2026-12-19 20:15:05",
- "count": 3412,
- "total": 3412,
+ "generated_at": "2026-12-19 20:31:47",
+ "count": 3414,
+ "total": 3414,
  "platforms": {
   "thepaper": {
    "count": 222,
@@ -29,7 +29,7 @@
    "name": "第一财经"
   },
   "cctv": {
-   "count": 126,
+   "count": 127,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 121,
@@ -85,7 +85,7 @@
    "name": "36氪"
   },
   "weibo": {
-   "count": 1131,
+   "count": 1132,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
