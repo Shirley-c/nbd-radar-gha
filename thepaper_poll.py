@@ -64,7 +64,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 CN = timezone(timedelta(hours=8))
-DEFAULT_DB = Path(__file__).with_name("thepaper.db")
+DEFAULT_DB = Path(__file__).with_name("news.db")
 
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")

@@ -7,7 +7,7 @@
     快讯  https://www.yicai.com/api/ajax/getbrieflist?page={n}&pagesize=50
 正文仍然要取文章页 https://www.yicai.com/news/{NewsID}.html，容器是 div.m-txt。
 
-产物写进 thepaper.db，source 记成 yicai/{cid}（快讯是 yicai/brief）。
+产物写进 news.db，source 记成 yicai/{cid}（快讯是 yicai/brief）。
 """
 
 from __future__ import annotations

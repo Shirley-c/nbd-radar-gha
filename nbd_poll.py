@@ -7,7 +7,7 @@
 文章链接形如 /articles/2026-12-09/4673600.html，日期就写在 URL 里，
 所以时间不用猜，直接取 URL 里的日期 + 列表里紧跟的时刻。
 
-产物写进同一个 thepaper.db，source 记成 nbd/{id}，工作台按这个前缀归位。
+产物写进同一个 news.db，source 记成 nbd/{id}，工作台按这个前缀归位。
 """
 
 from __future__ import annotations
