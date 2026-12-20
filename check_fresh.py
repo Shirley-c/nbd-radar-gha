@@ -43,9 +43,17 @@ def _enable_ansi():
         pass
 
 
-def which_day():
-    """新闻日：20:00 切，等价于 now+4h 的日期。与 sync_today.py 保持一致。"""
-    return (datetime.now(TZ) + timedelta(hours=4)).strftime("%Y-%m-%d")
+def candidate_days():
+    """要看哪几份来判断新鲜度。
+
+    现在 sync_today 按自然日取文件，所以「今天这份」过了 20:00 就定稿不再更新，
+    继续拿它算新鲜度会在每晚 23 点后误报。20:00 之后把次日那份也纳入，
+    取两份里生成时间最新的那个来判定。"""
+    now = datetime.now(TZ)
+    days = [now.strftime("%Y-%m-%d")]
+    if now.hour >= 20:
+        days.append((now + timedelta(days=1)).strftime("%Y-%m-%d"))
+    return days
 
 
 def get(url):
@@ -84,15 +92,22 @@ def main(argv=None):
 
     _enable_ansi()
     now = datetime.now(TZ)
-    day = which_day()
 
-    data, _ = fetch_summary(day)
+    # 在候选日期里挑「生成时间最新」的那份来判定新鲜度
+    day, data, stamp = "", None, ""
+    for d in candidate_days():
+        got, _ = fetch_summary(d)
+        if not got:
+            continue
+        st = (got.get("generated_at") or "").strip()
+        if data is None or st > stamp:
+            day, data, stamp = d, got, st
+
     if data is None:
-        print("%s[体检] 跳过：云端还没拿到 %s 的汇总（可能刚过 20:00，尚未生成）%s"
-              % (GRAY, day, RESET))
+        print("%s[体检] 跳过：云端还没拿到今天的汇总（可能刚过 20:00，尚未生成）%s"
+              % (GRAY, RESET))
         return 0
 
-    stamp = (data.get("generated_at") or "").strip()
     try:
         gen = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S").replace(tzinfo=TZ)
     except Exception:                                   # noqa: BLE001
@@ -106,12 +121,12 @@ def main(argv=None):
     if age_h < args.hours:
         if not args.quiet:
             tail = "；有平台异常：" + "/".join(broken) if broken else ""
-            print("%s[体检] 数据新鲜：%s 生成，%.1f 小时前，%d 条%s%s"
-                  % (GREEN, gen.strftime("%H:%M:%S"), age_h, count, tail, RESET))
+            print("%s[体检] 数据新鲜：%s（%s 这卷）生成，%.1f 小时前，%d 条%s%s"
+                  % (GREEN, gen.strftime("%H:%M:%S"), day, age_h, count, tail, RESET))
         return 0
 
-    print("%s[体检] ⚠ 数据偏旧：最后生成于 %s（%s），已经 %.1f 小时没更新了%s"
-          % (RED, gen.strftime("%m-%d %H:%M:%S"), stamp, age_h, RESET))
+    print("%s[体检] ⚠ 数据偏旧：%s 这卷最后生成于 %s，已经 %.1f 小时没更新了%s"
+          % (RED, day, gen.strftime("%m-%d %H:%M:%S"), age_h, RESET))
     if broken:
         print("%s         另：这些平台本轮异常 %s%s" % (YELLOW, "/".join(broken), RESET))
 
