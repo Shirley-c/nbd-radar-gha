@@ -1,11 +1,11 @@
 {
  "day": "2026-12-21",
- "generated_at": "2026-12-20 20:11:36",
- "count": 247,
- "total": 247,
+ "generated_at": "2026-12-20 20:29:59",
+ "count": 293,
+ "total": 293,
  "platforms": {
   "thepaper": {
-   "count": 1,
+   "count": 6,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,42 +13,42 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 2,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 0,
-   "broken": false,
-   "name": "每日经济新闻"
-  },
-  "yicai": {
-   "count": 0,
-   "title_ok": 0.0,
-   "url_ok": 0.0,
-   "body": 0,
-   "broken": false,
-   "name": "第一财经"
-  },
-  "cctv": {
-   "count": 3,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 3,
-   "broken": false,
-   "name": "央视新闻"
-  },
-  "ithome": {
-   "count": 2,
+   "count": 5,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 2,
    "broken": false,
-   "name": "IT之家"
+   "name": "每日经济新闻"
   },
-  "cls": {
+  "yicai": {
+   "count": 5,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 5,
+   "broken": false,
+   "name": "第一财经"
+  },
+  "cctv": {
    "count": 4,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 4,
+   "broken": false,
+   "name": "央视新闻"
+  },
+  "ithome": {
+   "count": 4,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 3,
+   "broken": false,
+   "name": "IT之家"
+  },
+  "cls": {
+   "count": 5,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 5,
    "broken": false,
    "name": "财联社"
   },
@@ -85,7 +85,7 @@
    "name": "36氪"
   },
   "weibo": {
-   "count": 223,
+   "count": 252,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
