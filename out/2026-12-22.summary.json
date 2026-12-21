@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-22",
+ "generated_at": "2026-12-21 20:13:47",
+ "count": 279,
+ "total": 279,
+ "platforms": {
+  "thepaper": {
+   "count": 0,
+   "title_ok": 0.0,
+   "url_ok": 0.0,
+   "body": 0,
+   "broken": false,
+   "name": "澎湃新闻"
+  },
+  "nbd": {
+   "count": 12,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 11,
+   "broken": false,
+   "name": "每日经济新闻"
+  },
+  "yicai": {
+   "count": 13,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 10,
+   "broken": false,
+   "name": "第一财经"
+  },
+  "cctv": {
+   "count": 1,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 1,
+   "broken": false,
+   "name": "央视新闻"
+  },
+  "ithome": {
+   "count": 3,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 2,
+   "broken": false,
+   "name": "IT之家"
+  },
+  "cls": {
+   "count": 6,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 3,
+   "broken": false,
+   "name": "财联社"
+  },
+  "jm": {
+   "count": 14,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 14,
+   "broken": false,
+   "name": "界面新闻"
+  },
+  "nfzm": {
+   "count": 1,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 0,
+   "broken": false,
+   "name": "南方周末"
+  },
+  "eeo": {
+   "count": 0,
+   "title_ok": 0.0,
+   "url_ok": 0.0,
+   "body": 0,
+   "broken": false,
+   "name": "经济观察网"
+  },
+  "kr": {
+   "count": 1,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 1,
+   "broken": false,
+   "name": "36氪"
+  },
+  "weibo": {
+   "count": 228,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 0,
+   "broken": false,
+   "name": "微博热搜"
+  }
+ },
+ "broken": []
+}
