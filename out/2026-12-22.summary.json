@@ -1,11 +1,11 @@
 {
  "day": "2026-12-22",
- "generated_at": "2026-12-22 16:14:33",
- "count": 3622,
- "total": 3622,
+ "generated_at": "2026-12-22 18:13:56",
+ "count": 4356,
+ "total": 4356,
  "platforms": {
   "thepaper": {
-   "count": 234,
+   "count": 264,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,85 +13,84 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 437,
+   "count": 514,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 338,
+   "body": 411,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 518,
+   "count": 622,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 405,
+   "body": 495,
    "broken": false,
    "name": "第一财经"
   },
   "cctv": {
-   "count": 84,
+   "count": 96,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 74,
+   "body": 86,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 193,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 170,
-   "broken": false,
-   "name": "IT之家"
-  },
-  "cls": {
-   "count": 501,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 381,
-   "broken": false,
-   "name": "财联社"
-  },
-  "jm": {
-   "count": 211,
+   "count": 237,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 207,
    "broken": false,
+   "name": "IT之家"
+  },
+  "cls": {
+   "count": 576,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 441,
+   "broken": false,
+   "name": "财联社"
+  },
+  "jm": {
+   "count": 237,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 233,
+   "broken": false,
    "name": "界面新闻"
   },
   "nfzm": {
-   "count": 17,
+   "count": 22,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 10,
+   "body": 14,
    "broken": false,
    "name": "南方周末"
   },
   "eeo": {
-   "count": 330,
+   "count": 417,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 310,
+   "body": 393,
    "broken": false,
    "name": "经济观察网"
   },
   "kr": {
-   "count": 241,
+   "count": 281,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 123,
+   "body": 147,
    "broken": false,
    "name": "36氪"
   },
   "weibo": {
-   "count": 856,
+   "count": 1090,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
    "broken": false,
-   "name": "微博热搜",
-   "error": "db_missing"
+   "name": "微博热搜"
   }
  },
  "broken": []
