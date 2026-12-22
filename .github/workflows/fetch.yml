@@ -44,6 +44,10 @@ jobs:
           EXTRA=""
           if [ "$S" = "thepaper" ]; then EXTRA="--no-body"; fi
           if [ "$S" = "nfzm" ]; then EXTRA="--pages 6"; fi
+          # 微博热搜降频：一天只取两个截面（北京时间 12 点、18 点）。
+          # 每 2 小时抓一遍会把 1000+ 个边缘话题全收进来，淹没有效新闻；
+          # 18 点是最后一个仍落在「当天 20:00 截止」那一卷里的时点。
+          if [ "$S" = "weibo" ]; then EXTRA="--only-hours 12,18"; fi
           for attempt in 1 2 3; do
             echo "::group::$S attempt $attempt"
             if timeout 900 python ${S}_poll.py --db once.db --hours "$HOURS" $EXTRA; then

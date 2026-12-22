@@ -275,7 +275,17 @@ def main():
     ap.add_argument("--db", default=str(tp.DEFAULT_DB))
     ap.add_argument("--hours", type=float, default=26)
     ap.add_argument("--only", default="", help="只跑某个 source，如 weibo/social")
+    ap.add_argument("--only-hours", default="",
+                    help="只在指定的北京时间整点跑（逗号分隔，如 12,18）；"
+                         "其他时刻直接跳过，用于把每 2 小时一次降到一天两次")
     args = ap.parse_args()
+
+    if args.only_hours:
+        allow = {int(x) for x in args.only_hours.split(",") if x.strip().isdigit()}
+        hour_now = datetime.now(CN).hour
+        if allow and hour_now not in allow:
+            print(f"当前北京时间 {hour_now:02d} 点，不在允许时段 {sorted(allow)}，本轮跳过微博")
+            return 0
 
     cutoff = int(time.time()) - int(args.hours * 3600)
     conn = tp.open_db(args.db)
