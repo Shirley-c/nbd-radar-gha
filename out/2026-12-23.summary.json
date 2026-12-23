@@ -1,11 +1,11 @@
 {
  "day": "2026-12-23",
- "generated_at": "2026-12-23 20:14:23",
- "count": 4363,
- "total": 4363,
+ "generated_at": "2026-12-23 20:32:31",
+ "count": 4365,
+ "total": 4365,
  "platforms": {
   "thepaper": {
-   "count": 345,
+   "count": 346,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -32,7 +32,7 @@
    "count": 172,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 160,
+   "body": 163,
    "broken": false,
    "name": "央视新闻"
   },
@@ -53,10 +53,10 @@
    "name": "财联社"
   },
   "jm": {
-   "count": 266,
+   "count": 267,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 257,
+   "body": 258,
    "broken": false,
    "name": "界面新闻"
   },
