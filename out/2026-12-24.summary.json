@@ -1,8 +1,8 @@
 {
  "day": "2026-12-24",
- "generated_at": "2026-12-24 20:13:34",
- "count": 4279,
- "total": 4279,
+ "generated_at": "2026-12-24 20:31:52",
+ "count": 4281,
+ "total": 4281,
  "platforms": {
   "thepaper": {
    "count": 364,
@@ -45,18 +45,18 @@
    "name": "IT之家"
   },
   "cls": {
-   "count": 630,
+   "count": 631,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 478,
+   "body": 479,
    "broken": false,
    "name": "财联社"
   },
   "jm": {
-   "count": 268,
+   "count": 269,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 258,
+   "body": 259,
    "broken": false,
    "name": "界面新闻"
   },
