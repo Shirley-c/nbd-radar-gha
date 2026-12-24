@@ -1,11 +1,11 @@
 {
  "day": "2026-12-24",
- "generated_at": "2026-12-24 10:13:25",
- "count": 1557,
- "total": 1557,
+ "generated_at": "2026-12-24 12:13:38",
+ "count": 2277,
+ "total": 2277,
  "platforms": {
   "thepaper": {
-   "count": 132,
+   "count": 175,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,85 +13,84 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 287,
+   "count": 347,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 209,
+   "body": 259,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 283,
+   "count": 360,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 209,
+   "body": 270,
    "broken": false,
    "name": "第一财经"
   },
   "cctv": {
-   "count": 53,
+   "count": 72,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 53,
+   "body": 66,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 104,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 97,
-   "broken": false,
-   "name": "IT之家"
-  },
-  "cls": {
-   "count": 297,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 202,
-   "broken": false,
-   "name": "财联社"
-  },
-  "jm": {
-   "count": 146,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 140,
-   "broken": false,
-   "name": "界面新闻"
-  },
-  "nfzm": {
-   "count": 5,
-   "title_ok": 1.0,
-   "url_ok": 1.0,
-   "body": 0,
-   "broken": false,
-   "name": "南方周末"
-  },
-  "eeo": {
-   "count": 144,
+   "count": 134,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 122,
    "broken": false,
+   "name": "IT之家"
+  },
+  "cls": {
+   "count": 364,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 263,
+   "broken": false,
+   "name": "财联社"
+  },
+  "jm": {
+   "count": 170,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 164,
+   "broken": false,
+   "name": "界面新闻"
+  },
+  "nfzm": {
+   "count": 9,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 3,
+   "broken": false,
+   "name": "南方周末"
+  },
+  "eeo": {
+   "count": 226,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
+   "body": 199,
+   "broken": false,
    "name": "经济观察网"
   },
   "kr": {
-   "count": 106,
+   "count": 152,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 69,
+   "body": 84,
    "broken": false,
    "name": "36氪"
   },
   "weibo": {
-   "count": 0,
-   "title_ok": 0.0,
-   "url_ok": 0.0,
+   "count": 268,
+   "title_ok": 1.0,
+   "url_ok": 1.0,
    "body": 0,
    "broken": false,
-   "name": "微博热搜",
-   "error": "db_missing"
+   "name": "微博热搜"
   }
  },
  "broken": []
