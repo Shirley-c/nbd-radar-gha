@@ -1,11 +1,11 @@
 {
  "day": "2026-12-25",
- "generated_at": "2026-12-25 12:14:16",
- "count": 2187,
- "total": 2187,
+ "generated_at": "2026-12-25 14:13:51",
+ "count": 2499,
+ "total": 2499,
  "platforms": {
   "thepaper": {
-   "count": 161,
+   "count": 192,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,55 +13,55 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 339,
+   "count": 388,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 262,
+   "body": 304,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 338,
+   "count": 383,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 270,
+   "body": 305,
    "broken": false,
    "name": "第一财经"
   },
   "cctv": {
-   "count": 82,
+   "count": 88,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 76,
+   "body": 81,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 132,
+   "count": 149,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 121,
+   "body": 135,
    "broken": false,
    "name": "IT之家"
   },
   "cls": {
-   "count": 325,
+   "count": 375,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 250,
+   "body": 289,
    "broken": false,
    "name": "财联社"
   },
   "jm": {
-   "count": 171,
+   "count": 196,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 168,
+   "body": 189,
    "broken": false,
    "name": "界面新闻"
   },
   "nfzm": {
-   "count": 9,
+   "count": 10,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 3,
@@ -69,18 +69,18 @@
    "name": "南方周末"
   },
   "eeo": {
-   "count": 216,
+   "count": 282,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 196,
+   "body": 258,
    "broken": false,
    "name": "经济观察网"
   },
   "kr": {
-   "count": 149,
+   "count": 171,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 80,
+   "body": 98,
    "broken": false,
    "name": "36氪"
   },
@@ -90,7 +90,8 @@
    "url_ok": 1.0,
    "body": 0,
    "broken": false,
-   "name": "微博热搜"
+   "name": "微博热搜",
+   "error": "db_missing"
   }
  },
  "broken": []
