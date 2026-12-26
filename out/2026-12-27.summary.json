@@ -1,11 +1,11 @@
 {
  "day": "2026-12-27",
- "generated_at": "2026-12-27 00:15:37",
- "count": 241,
- "total": 241,
+ "generated_at": "2026-12-27 02:11:36",
+ "count": 265,
+ "total": 265,
  "platforms": {
   "thepaper": {
-   "count": 27,
+   "count": 28,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,10 +13,10 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 40,
+   "count": 42,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 36,
+   "body": 38,
    "broken": false,
    "name": "每日经济新闻"
   },
@@ -29,26 +29,26 @@
    "name": "第一财经"
   },
   "cctv": {
-   "count": 17,
+   "count": 23,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 16,
+   "body": 22,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 24,
+   "count": 25,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 22,
+   "body": 23,
    "broken": false,
    "name": "IT之家"
   },
   "cls": {
-   "count": 27,
+   "count": 31,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 22,
+   "body": 25,
    "broken": false,
    "name": "财联社"
   },
@@ -69,10 +69,10 @@
    "name": "南方周末"
   },
   "eeo": {
-   "count": 24,
+   "count": 34,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 21,
+   "body": 30,
    "broken": false,
    "name": "经济观察网"
   },
