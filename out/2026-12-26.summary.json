@@ -1,11 +1,11 @@
 {
  "day": "2026-12-26",
- "generated_at": "2026-12-26 16:14:04",
- "count": 1857,
- "total": 1857,
+ "generated_at": "2026-12-26 18:13:16",
+ "count": 2246,
+ "total": 2246,
  "platforms": {
   "thepaper": {
-   "count": 135,
+   "count": 145,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,55 +13,55 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 256,
+   "count": 274,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 223,
+   "body": 241,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 171,
+   "count": 183,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 142,
+   "body": 152,
    "broken": false,
    "name": "第一财经"
   },
   "cctv": {
-   "count": 88,
+   "count": 102,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 81,
+   "body": 94,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 135,
+   "count": 159,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 120,
+   "body": 140,
    "broken": false,
    "name": "IT之家"
   },
   "cls": {
-   "count": 189,
+   "count": 207,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 174,
+   "body": 192,
    "broken": false,
    "name": "财联社"
   },
   "jm": {
-   "count": 174,
+   "count": 186,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 173,
+   "body": 185,
    "broken": false,
    "name": "界面新闻"
   },
   "nfzm": {
-   "count": 19,
+   "count": 20,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 8,
@@ -69,29 +69,28 @@
    "name": "南方周末"
   },
   "eeo": {
-   "count": 332,
+   "count": 400,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 325,
+   "body": 391,
    "broken": false,
    "name": "经济观察网"
   },
   "kr": {
-   "count": 86,
+   "count": 93,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 40,
+   "body": 46,
    "broken": false,
    "name": "36氪"
   },
   "weibo": {
-   "count": 272,
+   "count": 477,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
    "broken": false,
-   "name": "微博热搜",
-   "error": "db_missing"
+   "name": "微博热搜"
   }
  },
  "broken": []
