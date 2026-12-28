@@ -1,11 +1,11 @@
 {
  "day": "2026-12-28",
- "generated_at": "2026-12-28 16:14:09",
- "count": 2559,
- "total": 2559,
+ "generated_at": "2026-12-28 18:13:40",
+ "count": 3298,
+ "total": 3298,
  "platforms": {
   "thepaper": {
-   "count": 223,
+   "count": 273,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -13,85 +13,84 @@
    "name": "澎湃新闻"
   },
   "nbd": {
-   "count": 409,
+   "count": 464,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 334,
+   "body": 385,
    "broken": false,
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 404,
+   "count": 544,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 309,
+   "body": 412,
    "broken": false,
    "name": "第一财经"
   },
   "cctv": {
-   "count": 106,
+   "count": 120,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 97,
+   "body": 110,
    "broken": false,
    "name": "央视新闻"
   },
   "ithome": {
-   "count": 167,
+   "count": 213,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 150,
+   "body": 191,
    "broken": false,
    "name": "IT之家"
   },
   "cls": {
-   "count": 356,
+   "count": 438,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 281,
+   "body": 346,
    "broken": false,
    "name": "财联社"
   },
   "jm": {
-   "count": 151,
+   "count": 180,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 144,
+   "body": 173,
    "broken": false,
    "name": "界面新闻"
   },
   "nfzm": {
-   "count": 19,
+   "count": 24,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 10,
+   "body": 12,
    "broken": false,
    "name": "南方周末"
   },
   "eeo": {
-   "count": 250,
+   "count": 304,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 216,
+   "body": 264,
    "broken": false,
    "name": "经济观察网"
   },
   "kr": {
-   "count": 205,
+   "count": 260,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 114,
+   "body": 140,
    "broken": false,
    "name": "36氪"
   },
   "weibo": {
-   "count": 269,
+   "count": 478,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
    "broken": false,
-   "name": "微博热搜",
-   "error": "db_missing"
+   "name": "微博热搜"
   }
  },
  "broken": []
