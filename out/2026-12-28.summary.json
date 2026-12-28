@@ -1,6 +1,6 @@
 {
  "day": "2026-12-28",
- "generated_at": "2026-12-28 20:14:24",
+ "generated_at": "2026-12-28 20:32:25",
  "count": 3694,
  "total": 3694,
  "platforms": {
@@ -32,7 +32,7 @@
    "count": 142,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 125,
+   "body": 130,
    "broken": false,
    "name": "央视新闻"
   },
