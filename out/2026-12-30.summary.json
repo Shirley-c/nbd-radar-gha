@@ -1,11 +1,11 @@
 {
  "day": "2026-12-30",
- "generated_at": "2026-12-30 02:14:20",
- "count": 727,
- "total": 727,
+ "generated_at": "2026-12-30 04:14:06",
+ "count": 764,
+ "total": 764,
  "platforms": {
   "thepaper": {
-   "count": 52,
+   "count": 54,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 0,
@@ -21,7 +21,7 @@
    "name": "每日经济新闻"
   },
   "yicai": {
-   "count": 108,
+   "count": 109,
    "title_ok": 1.0,
    "url_ok": 1.0,
    "body": 79,
@@ -29,10 +29,10 @@
    "name": "第一财经"
   },
   "cctv": {
-   "count": 28,
+   "count": 30,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 28,
+   "body": 30,
    "broken": false,
    "name": "央视新闻"
   },
@@ -45,10 +45,10 @@
    "name": "IT之家"
   },
   "cls": {
-   "count": 157,
+   "count": 179,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 111,
+   "body": 123,
    "broken": false,
    "name": "财联社"
   },
@@ -69,10 +69,10 @@
    "name": "南方周末"
   },
   "eeo": {
-   "count": 41,
+   "count": 51,
    "title_ok": 1.0,
    "url_ok": 1.0,
-   "body": 33,
+   "body": 40,
    "broken": false,
    "name": "经济观察网"
   },
